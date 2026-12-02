@@ -11,29 +11,31 @@
 
 1、Anaconda的安装及配置
  较为简单，不再进行阐述。演示如下：
+<img width="982" height="584" alt="image" src="https://github.com/user-attachments/assets/c7a78c32-6dd6-4dc1-8a69-df1deb1bc5f5" />
+<img width="1182" height="526" alt="image" src="https://github.com/user-attachments/assets/4f64f65e-ae38-4f6e-9425-264f7fd297ca" />
 
 2、con da的基本操作与OpenCV的安装
-3、1. conda create -n [env_name] python==[version] 创建虚拟环境并制定python版本。
-
-2. activate cv 进入创建的虚拟环境， pip install opencv-python 安装OpenCV。演示如下：
-
-
+3、conda create -n [env_name] python==[version] 创建虚拟环境并制定python版本。
+<img width="1370" height="516" alt="image" src="https://github.com/user-attachments/assets/bcb71ea7-3e35-40bf-8aca-fc9677be8ee0" />
+ activate cv 进入创建的虚拟环境， pip install opencv-python 安装OpenCV。演示如下：
+<img width="1338" height="538" alt="image" src="https://github.com/user-attachments/assets/704f885e-2a1c-454c-8515-6b3da410c414" />
 显示出版本号，说明安装成功。
-3、GPU加速环境配置
-1. nvidia-smi 显示显卡状态信息，如下：
 
+4、GPU加速环境配置
+1. nvidia-smi 显示显卡状态信息，如下：
+<img width="1378" height="184" alt="image" src="https://github.com/user-attachments/assets/4244bd9a-6770-4674-a0aa-12d7b80c0daa" />
 在 PowerShell 的 conda (base) 环境中执行nvidia-smi查看显卡信息，终端返回CommandNotFoundException错误，提示无法识别该命令。经排查，本机未配备 NVIDIA 显卡，而nvidia-smi是 NVIDIA 显卡驱动配套工具，仅 NVIDIA 显卡环境可调用。因此本次实验无法启用 CUDA GPU 加速，实验全部计算任务改用 CPU 完成。
 2. 在NVIDIA官网下载对应版本的CUDA Toolkit及cuDNN并安装，这里不在进行演示。以下为验证CUDA是否安装成功（cuDNN不能单独运行，后面结合Pytorch验证，这里不做验证）：
+<img width="1208" height="238" alt="image" src="https://github.com/user-attachments/assets/8c8fcc3a-3f1e-4d0f-bdc9-a8b52f8d89d3" />
 
-4、PyTorch安装
+5、PyTorch安装
 1. 结合CPU版本至PyTorch官网选择对应版本进行下载，页面如下：
-
-
+<img width="1442" height="656" alt="image" src="https://github.com/user-attachments/assets/7b214849-fffa-482e-b30f-efd02977f341" />
 conda list pytorch 可以看到已经成功安装，信息如下：
-
+<img width="1228" height="222" alt="image" src="https://github.com/user-attachments/assets/c6b84bc4-7b6e-420f-bd32-c082d2a762bd" />
 2.PyTorch GPU加速环境验证
   torch.cuda.is_available() 、 torch.backends.cudnn.is_available() 结果进行验证，信息如下：
-
+<img width="1372" height="510" alt="image" src="https://github.com/user-attachments/assets/624724a4-a143-4ec1-b347-cece760b8469" />
 在 conda 虚拟环境cv中安装了 CPU 版本的 PyTorch（torch=2.12.1+cpu、torchvision=0.27.1+cpu）。进入 Python 交互环境，执行torch.cuda.is_available()，返回False，说明当前环境不支持 CUDA。 
 截图中的SyntaxError: invalid syntax并非代码逻辑错误，是输入时重复粘贴了 Python 提示符>>>，把>>>一并粘贴进解释器，Python 无法识别该符号，从而报语法错误，不代表 PyTorch 安装异常。
 
